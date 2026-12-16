@@ -1,0 +1,31 @@
+{
+  "name": "@openrollclient/observable",
+  "version": "0.1.0",
+  "description": "Standalone, zero-dependency, framework-agnostic observable collection for any TypeScript/JavaScript codebase",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "observable",
+    "observer",
+    "collection",
+    "reactive",
+    "typescript",
+    "zero-dependency"
+  ],
+  "author": "ORC",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": "github:OpenRollClient/observable"
+}
