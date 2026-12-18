@@ -8,8 +8,6 @@ possible, functional + instance APIs, à la carte layers.
 
 ```bash
 bun add @openrollclient/observable
-# or
-npm install @openrollclient/observable
 ```
 
 ## Layers
@@ -27,10 +25,10 @@ npm install @openrollclient/observable
 import { Observable } from '@openrollclient/observable'
 
 const subject = Observable.create<number>()
-const unsub = Observable.subscribe(subject, (value) => console.log(value))
+const subscription = Observable.subscribe(subject, (value) => console.log(value))
 
 Observable.notify(subject, 42) // logs 42
-unsub()
+subscription.unsubscribe()
 
 // Static values: fires immediately, per subscriber
 const fromStatic = Observable.from('a', 'b', 'c')
@@ -82,11 +80,14 @@ see caveats.
 ### 4. Contract-only
 
 ```ts
+import { Observable } from '@openrollclient/observable'
 import type { IObservable, IObserver, ISubscription } from '@openrollclient/observable'
 
 class CustomObservable<T> implements IObservable<T> {
+  private readonly events = Observable.create<T>()
+
   subscribe(observer: IObserver<T> | ((v: T) => void)): ISubscription {
-    // your implementation
+    return this.events.subscribe(observer)
   }
 }
 ```
@@ -148,4 +149,4 @@ MIT
 
 ## Release archive
 
-[Download the built npm archive](https://github.com/OpenRollClient/observable/releases/tag/v0.1.0). Install the downloaded file with `npm install ./openrollclient-observable-0.1.0.tgz`.
+[Download the built package archive](https://github.com/OpenRollClient/observable/releases/tag/v0.1.0). Install the downloaded file with `bun add ./openrollclient-observable-0.1.0.tgz`.
